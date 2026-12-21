@@ -56,10 +56,12 @@ const PROJECTS = [
     description: ["First paragraph: what the project is and why you did it.", "Second paragraph: how you approached it, what you found, and what you learned."],
     skills: ["Titration", "Data Analysis", "Solution Standardization", "Equipment Calibration"],
     media: [
-      { type: "image", src: "assets/img/projects/project-3.jpg", alt: "Describe this picture", caption: "Caption for this picture" },
-      { type: "image", src: "assets/img/projects/project-3-b.jpg", alt: "Describe this picture", caption: "Caption for this picture" }
+      { type: "image", src: "assets/img/projects/titration-curve.png", alt: "Titration curve of unknown acid", caption: "Titration curve of unknown acid" },
+      { type: "image", src: "assets/img/projects/first-derivative-curve.png", alt: "First derivative method graph", caption: "First derivative method graph" },
+      { type: "image", src: "assets/img/projects/second-derivative-curve.png", alt: "Second derivative method graph", caption: "Second derivative method graph" },
+      { type: "image", src: "assets/img/projects/gran-plot.png", alt: "Gran plot graph", caption: "Gran plot graph" }
     ],
-    image: "assets/img/projects/project-3.jpg",
+    image: "assets/img/projects/titration-curve.png",
     alt: "Describe the image for project 3"
   },
   {
