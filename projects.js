@@ -204,12 +204,26 @@ function setupBelt(belt, track, prev, next, seconds, reduce) {
     track.style.animationDelay = (-progress * seconds) + "s";
   }
 
-  function step(dir) {
+   function step(dir) {
     stopBelt();
     const item = track.firstElementChild;
     const w = item.getBoundingClientRect().width + parseFloat(getComputedStyle(item).marginRight);
-    belt.scrollBy({ left: dir * w, behavior: reduce ? "auto" : "smooth" });
+    const behavior = reduce ? "auto" : "smooth";
+    const x = belt.scrollLeft;
+
+    if (belt.classList.contains("manual")) {          // reduced-motion belt: wrap from one end to the other
+      const max = belt.scrollWidth - belt.clientWidth;
+      if (dir < 0 && x <= 1) { belt.scrollTo({ left: max, behavior: behavior }); scheduleRestart(); return; }
+      if (dir > 0 && x >= max - 1) { belt.scrollTo({ left: 0, behavior: behavior }); scheduleRestart(); return; }
+    } else {                                          // the belt holds two identical copies, so jump between them to loop forever
+      const half = track.scrollWidth / 2;
+      if (dir < 0 && x < w + 2) belt.scrollLeft = x + half;
+      else if (dir > 0 && x >= half) belt.scrollLeft = x - half;
+    }
+
+    belt.scrollBy({ left: dir * w, behavior: behavior });
     scheduleRestart();
+  }
   }
 
   zones.forEach(function (z) {
