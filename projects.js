@@ -74,7 +74,7 @@ const PROJECTS = [
       { type: "image", src: "assets/img/projects/project-4.jpg", alt: "Describe this picture", caption: "Caption for this picture" },
       { type: "image", src: "assets/img/projects/project-4-b.jpg", alt: "Describe this picture", caption: "Caption for this picture" }
     ],
-    image: "assets/img/projects/project-4.jpg",
+    image: "assets/img/projects/galvanic-cell-setup.jpg",
     alt: "Describe the image for project 4"
   },
   {
@@ -89,7 +89,7 @@ const PROJECTS = [
       { type: "image", src: "assets/img/projects/project-5.jpg", alt: "Describe this picture", caption: "Caption for this picture" },
       { type: "image", src: "assets/img/projects/project-5-b.jpg", alt: "Describe this picture", caption: "Caption for this picture" }
     ],
-    image: "assets/img/projects/project-5.jpg",
+    image: "assets/img/projects/reflectivity-setup.jpg",
     alt: "Describe the image for project 5"
   },
   {
@@ -104,7 +104,7 @@ const PROJECTS = [
       { type: "image", src: "assets/img/projects/project-6.jpg", alt: "Describe this picture", caption: "Caption for this picture" },
       { type: "image", src: "assets/img/projects/project-6-b.jpg", alt: "Describe this picture", caption: "Caption for this picture" }
     ],
-    image: "assets/img/projects/project-6.jpg",
+    image: "assets/img/projects/weather-station-top.jpg",
     alt: "Describe the image for project 6"
   }
 ];
