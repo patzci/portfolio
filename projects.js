@@ -220,7 +220,7 @@ function setupBelt(belt, track, prev, next, seconds, reduce) {
       if (dir < 0 && x < w + 2) belt.scrollLeft = x + half;
       else if (dir > 0 && x >= half) belt.scrollLeft = x - half;
     }
-
+   }
     belt.scrollBy({ left: dir * w, behavior: behavior });
     scheduleRestart();
   }
