@@ -155,6 +155,88 @@ function buildCard(p, i, isClone) {
   if (isClone) card.setAttribute("aria-hidden", "true");
   return card;
 }
+// One picture or video with its caption
+function buildShot(m, isClone, inGrid) {
+  const fig = el("figure", "shot" + (inGrid && m.type === "video" ? " wide" : ""));
+  const frame = el("div", "frame");
+  if (m.type === "video") {
+    const v = document.createElement("video");
+    v.controls = true; v.preload = "metadata"; v.src = m.src;
+    v.setAttribute("playsinline", "");
+    v.setAttribute("aria-label", m.alt || m.caption || "Project video");
+    if (m.poster) v.poster = m.poster;
+    if (isClone) v.tabIndex = -1;
+    frame.appendChild(v);
+  } else {
+    const img = document.createElement("img");
+    img.src = m.src; img.alt = isClone ? "" : (m.alt || ""); img.loading = inGrid ? "lazy" : "eager";
+    img.onerror = function () { img.remove(); };
+    frame.appendChild(img);
+  }
+  fig.appendChild(frame);
+  if (m.caption) fig.appendChild(el("figcaption", "", m.caption));
+  if (isClone) fig.setAttribute("aria-hidden", "true");
+  return fig;
+}
+
+// Simple two-column grid (used when a project has only 1 or 2 pictures)
+function mediaGrid(media) {
+  const gallery = el("div", "gallery");
+  media.forEach(function (m) { gallery.appendChild(buildShot(m, false, true)); });
+  return gallery;
+}
+
+// Auto-scrolling belt of pictures and videos with back / forward arrows
+function mediaBelt(media) {
+  const wrap = el("div", "media-belt");
+  const belt = el("div", "marquee");
+  belt.setAttribute("role", "region");
+  belt.setAttribute("aria-label", "Pictures and videos, scrolling automatically until you use the arrows");
+  const track = el("div", "track");
+  belt.appendChild(track);
+
+  const controls = el("div", "belt-controls");
+  const prev = el("button", "btn alt sm arrow", "\u2190");
+  const next = el("button", "btn alt sm arrow", "\u2192");
+  prev.type = "button"; next.type = "button";
+  prev.setAttribute("aria-label", "Previous pictures");
+  next.setAttribute("aria-label", "Next pictures");
+  controls.appendChild(prev); controls.appendChild(next);
+  wrap.appendChild(belt); wrap.appendChild(controls);
+
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) {
+    belt.classList.add("manual");
+    media.forEach(function (m) { track.appendChild(buildShot(m, false, false)); });
+  } else {
+    let half = [];
+    while (half.length < 6) half = half.concat(media);
+    half.forEach(function (m) { track.appendChild(buildShot(m, false, false)); });
+    half.forEach(function (m) { track.appendChild(buildShot(m, true, false)); });
+    track.style.animationDuration = (half.length * 6) + "s";
+  }
+
+  function stopBelt() {
+    if (belt.classList.contains("manual") || belt.classList.contains("stopped")) return;
+    const x = -new DOMMatrixReadOnly(getComputedStyle(track).transform).m41;
+    track.style.animation = "none";
+    track.style.transform = "none";
+    belt.classList.add("stopped");
+    belt.scrollLeft = x;
+  }
+
+  function step(dir) {
+    stopBelt();
+    const item = track.firstElementChild;
+    const w = item.getBoundingClientRect().width + parseFloat(getComputedStyle(item).marginRight);
+    belt.scrollBy({ left: dir * w, behavior: reduce ? "auto" : "smooth" });
+  }
+
+  prev.addEventListener("click", function () { step(-1); });
+  next.addEventListener("click", function () { step(1); });
+  belt.addEventListener("play", stopBelt, true);
+  return wrap;
+}
 
 function detailSection(box, title, node) {
   const s = el("section", "detail");
@@ -198,30 +280,9 @@ function renderProject(id) {
   }
 
   if (p.media && p.media.length) {
-    const gallery = el("div", "gallery");
-    p.media.forEach(function (m) {
-      const fig = el("figure", "shot" + (m.type === "video" ? " wide" : ""));
-      const frame = el("div", "frame");
-      if (m.type === "video") {
-        const v = document.createElement("video");
-        v.controls = true; v.preload = "metadata"; v.src = m.src;
-        v.setAttribute("playsinline", "");
-        v.setAttribute("aria-label", m.alt || m.caption || "Project video");
-        if (m.poster) v.poster = m.poster;
-        frame.appendChild(v);
-      } else {
-        const img = document.createElement("img");
-        img.src = m.src; img.alt = m.alt || ""; img.loading = "lazy";
-        img.onerror = function () { img.remove(); };
-        frame.appendChild(img);
-      }
-      fig.appendChild(frame);
-      if (m.caption) fig.appendChild(el("figcaption", "", m.caption));
-      gallery.appendChild(fig);
-    });
-    detailSection(box, "Pictures and videos", gallery);
+    // 3 or more items scroll like the home page belt; 1 or 2 are shown in a simple grid
+    detailSection(box, "Pictures and videos", p.media.length >= 3 ? mediaBelt(p.media) : mediaGrid(p.media));
   }
-}
 
 function initProjects() {
   if (!PROJECTS.length) return;
