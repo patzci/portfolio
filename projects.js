@@ -283,6 +283,7 @@ function renderProject(id) {
     // 3 or more items scroll like the home page belt; 1 or 2 are shown in a simple grid
     detailSection(box, "Pictures and videos", p.media.length >= 3 ? mediaBelt(p.media) : mediaGrid(p.media));
   }
+}
 
 function initProjects() {
   if (!PROJECTS.length) return;
