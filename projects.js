@@ -191,7 +191,7 @@ function setupBelt(belt, track, prev, next, seconds, reduce) {
     belt.scrollLeft = x;
     scheduleRestart();
   }
-
+}
   function restartBelt() {
     if (!belt.classList.contains("stopped")) return;
     const half = track.scrollWidth / 2;
@@ -203,7 +203,7 @@ function setupBelt(belt, track, prev, next, seconds, reduce) {
     track.style.animationDuration = seconds + "s";
     track.style.animationDelay = (-progress * seconds) + "s";
   }
-
+}
    function step(dir) {
     stopBelt();
     const item = track.firstElementChild;
