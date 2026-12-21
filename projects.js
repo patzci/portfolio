@@ -97,7 +97,7 @@ const PROJECTS = [
   {
     id: "project-6",
     title: "Weather Station",
-    meta: "October 2023 - May 2026",
+    meta: "October 2023 - May 2025",
      statement: "An air quality monitoring device that measures carbon dioxide, carbon monoxide, oxygen, temperature, and volatile organic compounds in air.",
     bullets: ["Collaborated on a 7-person team to build an air quality monitoring device using Arduino IDE and C++.", "Wired electrical components and connected sensor chips to enable accurate and stable data collection.", "Evaluated multiple CAD iterations based on internal air flow and sensor thermal management to select an optimal 3D-printed enclosure."],
     description: ["First paragraph: what the project is and why you did it.", "Second paragraph: how you approached it, what you found, and what you learned."],
