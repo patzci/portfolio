@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patrick Zeng | Chemical Engineering, UC Berkeley</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Chemical engineering student at UC Berkeley. Projects, experience, and resume.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="site-header">
+  <a class="brand" href="index.html">Patrick Zeng</a>
+  <nav aria-label="Main">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+<main>
+<div class="hero">
+  <div>
+    <h1>Patrick Zeng</h1>
+    <p>Hello! I'm Patrick, a Chemical Engineering student at UC Berkeley. In the past I've conducted experiments and created research projects in the fields of optical materials science and electrochemistry. Currently, I'm gaining experience in laboratory and real-world engineering settings through coursework and engineering teams like STAR (Space Technologies and Rocketry).</p>
+    <p>In the future, I aim to further pursue my passion in materials science and its applications in aerospace.</p>
+    <div class="actions">
+      <a class="btn" href="projects.html">View Projects</a>
+      <a class="btn alt" href="#contact">Get in touch</a>
+    </div>
+    <ul class="facts">
+      <li><strong>B.S. Chemical Engineering</strong>UC Berkeley</li>
+      <li><strong>Expected graduation</strong>May 2030</li>
+      <li><strong>Based in</strong>Berkeley, CA</li>
+    </ul>
+  </div>
+  <div class="portrait"><img src="assets/img/headshot.jpg" alt="Portrait of Your Name" onerror="this.remove()"></div>
+</div>
+
+<section id="projects">
+  <div class="sec-head"><h2>Projects</h2><a class="btn alt sm" href="projects.html">All projects</a></div>
+  <div class="marquee" id="marquee" role="region" aria-label="Projects, scrolling automatically until you use the arrows">
+    <div class="track" id="track"></div>
+  </div>
+  <div class="belt-controls"><button class="btn alt sm arrow" id="belt-prev" type="button" aria-label="Previous projects">&larr;</button>
+    <button class="btn alt sm arrow" id="belt-next" type="button" aria-label="Next projects">&rarr;</button></div>
+  <noscript><p>Turn on JavaScript to see projects.</p></noscript>
+</section>
+
+<section id="experience">
+  <div class="sec-head"><h2>Experience</h2></div>
+  <div class="job">
+    <div class="when">November 2026 - Present<br>Berkeley, California</div>
+    <div>
+      <h3>Aerostructures Engineer</h3>
+      <p class="meta">UC Berkeley STAR (Space Technologies and Rocketry)</p>
+      <ul><li>[What you did or built.]</li><li>[A result or something you learned.]</li></ul>
+    </div>
+  </div>
+  <div class="job">
+    <div class="when">August 2023 - March 2026<br>San Jose, California</div>
+    <div>
+      <h3>Student Researcher</h3>
+      <p class="meta">Future Advancers of Science and Technology</p>
+      <ul><li>Created year-long research projects on plant biology, optical properties of materials, and electrochemistry under the mentorship of Stanford graduate students.</li>
+          <li>Designed experiments, collected and analyzed experimental data with Excel, and developed foundations in laboratory etiquette and safety.</li>
+          <li>Showcased experimental methodologies and key empirical findings of research projects at Stanford Symposium.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="sec-head"><h2>Skills</h2></div>
+  <!-- EDIT ME: rename a category by changing its <h3>. Add a skill by copying a <li> line; delete a line to remove one. -->
+  <div class="skill-row">
+    <h3>Materials Science</h3>
+    <ul class="chips"><li>[Skill]</li><li>[Skill]</li><li>[Skill]</li><li>[Skill]</li></ul>
+  </div>
+  <div class="skill-row">
+    <h3>Laboratory</h3>
+    <ul class="chips"><li>Calorimetry</li><li>Chromatography</li><li>Gravimetric Analysis</li><li>Mass Spectrometry</li><li>Spectroscopy (UV-Vis, Fluorescence)</li><li>Titration</li></ul>
+  </div>
+  <div class="skill-row">
+    <h3>Programming</h3>
+    <ul class="chips"><li>Python (NumPy, matplotlib)</li><li>Java</li><li>HTML/CSS</li></ul>
+  </div>
+  <div class="skill-row">
+    <h3>Software</h3>
+    <ul class="chips"><li>Onshape</li><li>Excel</li></ul>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Get in touch</h2>
+  <p>I'm open to internship and research opportunities. Email is the best way to reach me.</p>
+  <div class="actions">
+    <!-- Change the address inside href="..." on each button to point where you want. -->
+    <a class="btn" href="mailto:patrickzeng@berkeley.edu">patrickzeng@berkeley.edu</a>
+    <a class="btn" href="https://www.linkedin.com/in/patrick-zeng-9b6414421/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="assets/resume/Your_Name_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+  </div>
+</section>
+</main>
+<footer>&copy; 2026 Patrick Zeng</footer>
+</div>
+<script src="projects.js"></script>
+<script>initProjects();</script>
+</body>
+</html>

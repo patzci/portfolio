@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project | Patrick Zeng</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Chemical engineering student at UC Berkeley. Projects, experience, and resume.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="site-header">
+  <a class="brand" href="index.html">Your Name</a>
+  <nav aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="projects.html" aria-current="page">Projects</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+</header>
+<main>
+<div class="back"><a class="btn alt sm" href="projects.html">&larr; All projects</a></div>
+<div id="project-detail"></div>
+<noscript><p>Turn on JavaScript to see this project.</p></noscript>
+</main>
+<footer>&copy; 2026 Patrick Zeng</footer>
+</div>
+<script src="projects.js"></script>
+<script>renderProject(new URLSearchParams(location.search).get("id"));</script>
+</body>
+</html>
