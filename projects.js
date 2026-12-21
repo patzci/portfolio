@@ -241,22 +241,136 @@ function setupBelt(belt, track, prev, next, seconds, reduce) {
 }
 
 // One picture or video with its caption
-function buildShot(m, isClone, inGrid) {
+function plain(t) { return String(t || "").replace(/<[^>]*>/g, ""); }
+
+// Opens the enlarged view of one picture or video. The arrows (or the left / right keys)
+// move through the project's other pictures; Esc, the Close button, or a click outside closes it.
+function openLightbox(media, start) {
+  let index = start;
+  const lastFocus = document.activeElement;
+  const prevOverflow = document.documentElement.style.overflow;
+
+  const overlay = el("div", "lightbox");
+  overlay.setAttribute("role", "dialog");
+  overlay.setAttribute("aria-modal", "true");
+  overlay.setAttribute("aria-label", "Enlarged picture or video");
+
+  const close = el("button", "btn alt sm lb-close", "Close \u2715");
+  close.type = "button";
+  close.setAttribute("aria-label", "Close enlarged view");
+
+  const body = el("div", "lb-body");
+  const stage = el("div", "lb-stage");
+  const cap = el("p", "lb-caption");
+  const nav = el("div", "lb-nav");
+  const prev = el("button", "btn alt sm arrow", "\u2190");
+  const next = el("button", "btn alt sm arrow", "\u2192");
+  const count = el("span", "lb-count");
+  prev.type = "button"; next.type = "button";
+  prev.setAttribute("aria-label", "Previous");
+  next.setAttribute("aria-label", "Next");
+  if (media.length > 1) { nav.appendChild(prev); nav.appendChild(count); nav.appendChild(next); }
+
+  body.appendChild(stage); body.appendChild(cap); body.appendChild(nav);
+  overlay.appendChild(close); overlay.appendChild(body);
+
+  function pauseVideos() {
+    stage.querySelectorAll("video").forEach(function (v) { v.pause(); });
+  }
+
+  function show() {
+    pauseVideos();
+    stage.textContent = "";
+    const m = media[index];
+    if (m.type === "video") {
+      const v = document.createElement("video");
+      v.controls = true; v.src = m.src;
+      v.setAttribute("playsinline", "");
+      v.setAttribute("aria-label", plain(m.alt || m.caption) || "Project video");
+      if (m.poster) v.poster = m.poster;
+      stage.appendChild(v);
+    } else {
+      const img = document.createElement("img");
+      img.src = m.src; img.alt = m.alt || "";
+      stage.appendChild(img);
+    }
+    cap.innerHTML = m.caption || "";
+    cap.hidden = !m.caption;
+    count.textContent = (index + 1) + " / " + media.length;
+  }
+
+  function go(d) { index = (index + d + media.length) % media.length; show(); }
+
+  function closeBox() {
+    document.removeEventListener("keydown", onKey);
+    pauseVideos();
+    overlay.remove();
+    document.documentElement.style.overflow = prevOverflow;
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  function onKey(e) {
+    if (e.key === "Escape") { closeBox(); return; }
+    const onVideo = e.target && e.target.tagName === "VIDEO";    // let the video use the arrow keys to seek
+    if (e.key === "ArrowLeft" && media.length > 1 && !onVideo) { go(-1); return; }
+    if (e.key === "ArrowRight" && media.length > 1 && !onVideo) { go(1); return; }
+    if (e.key === "Tab") {                                       // keep keyboard focus inside the viewer
+      const f = overlay.querySelectorAll("button, video");
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  }
+
+  close.addEventListener("click", closeBox);
+  prev.addEventListener("click", function () { go(-1); });
+  next.addEventListener("click", function () { go(1); });
+  overlay.addEventListener("click", function (e) {
+    if (!e.target.closest(".lb-stage, .lb-caption, .lb-nav, .lb-close")) closeBox();
+  });
+  document.addEventListener("keydown", onKey);
+  document.documentElement.style.overflow = "hidden";
+  document.body.appendChild(overlay);
+  show();
+  close.focus();
+}
+
+// One picture or video with its caption. onOpen = what happens when it is clicked (opens the enlarged view).
+function buildShot(m, isClone, inGrid, onOpen) {
   const fig = el("figure", "shot" + (inGrid && m.type === "video" ? " wide" : ""));
   const frame = el("div", "frame");
   if (m.type === "video") {
     const v = document.createElement("video");
     v.controls = true; v.preload = "metadata"; v.src = m.src;
     v.setAttribute("playsinline", "");
-    v.setAttribute("aria-label", m.alt || m.caption || "Project video");
+    v.setAttribute("aria-label", plain(m.alt || m.caption) || "Project video");
     if (m.poster) v.poster = m.poster;
     if (isClone) v.tabIndex = -1;
     frame.appendChild(v);
+    if (onOpen) {                                   // clicking a video plays it, so it gets its own Enlarge button
+      const z = el("button", "btn alt sm zoom-btn", "Enlarge");
+      z.type = "button";
+      z.setAttribute("aria-label", "Enlarge video");
+      if (isClone) z.tabIndex = -1;
+      z.addEventListener("click", onOpen);
+      frame.appendChild(z);
+    }
   } else {
     const img = document.createElement("img");
     img.src = m.src; img.alt = isClone ? "" : (m.alt || ""); img.loading = inGrid ? "lazy" : "eager";
     img.onerror = function () { img.remove(); };
-    frame.appendChild(img);
+    if (onOpen) {                                   // the whole picture is a button
+      const z = el("button", "zoom");
+      z.type = "button";
+      z.setAttribute("aria-label", "Enlarge picture" + (m.caption ? ": " + plain(m.caption) : ""));
+      if (isClone) z.tabIndex = -1;
+      z.addEventListener("click", onOpen);
+      z.appendChild(img);
+      frame.appendChild(z);
+    } else {
+      frame.appendChild(img);
+    }
   }
   fig.appendChild(frame);
   if (m.caption) fig.appendChild(el("figcaption", "", m.caption));
@@ -267,7 +381,9 @@ function buildShot(m, isClone, inGrid) {
 // Simple two-column grid (used when a project has only 1 or 2 pictures)
 function mediaGrid(media) {
   const gallery = el("div", "gallery");
-  media.forEach(function (m) { gallery.appendChild(buildShot(m, false, true)); });
+  media.forEach(function (m, i) {
+    gallery.appendChild(buildShot(m, false, true, function () { openLightbox(media, i); }));
+  });
   return gallery;
 }
 
@@ -289,16 +405,21 @@ function mediaBelt(media) {
   controls.appendChild(prev); controls.appendChild(next);
   wrap.appendChild(belt); wrap.appendChild(controls);
 
+  function add(i, isClone) {
+    track.appendChild(buildShot(media[i], isClone, false, function () { openLightbox(media, i); }));
+  }
+
+  const order = media.map(function (m, i) { return i; });
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let seconds = 0;
   if (reduce) {
     belt.classList.add("manual");
-    media.forEach(function (m) { track.appendChild(buildShot(m, false, false)); });
+    order.forEach(function (i) { add(i, false); });
   } else {
     let half = [];
-    while (half.length < 6) half = half.concat(media);
-    half.forEach(function (m) { track.appendChild(buildShot(m, false, false)); });
-    half.forEach(function (m) { track.appendChild(buildShot(m, true, false)); });
+    while (half.length < 6) half = half.concat(order);
+    half.forEach(function (i) { add(i, false); });
+    half.forEach(function (i) { add(i, true); });
     seconds = half.length * 6;
     track.style.animationDuration = seconds + "s";
   }
