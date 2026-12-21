@@ -52,7 +52,7 @@ button.btn:not(.alt){border:0}
 .marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
 .marquee.manual{overflow-x:auto;-webkit-mask-image:none;mask-image:none;padding-bottom:.75rem}
 .track{display:flex;width:max-content;animation:belt 48s linear infinite}
-.track .card{flex:0 0 20rem;margin-right:1.5rem}
+.track .card{flex:0 0 23rem;margin-right:1.5rem}
 .track .result{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
 .marquee:hover .track,.marquee:focus-within .track,.marquee.paused .track{animation-play-state:paused}
 @keyframes belt{to{transform:translateX(-50%)}}
