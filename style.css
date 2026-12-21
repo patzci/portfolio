@@ -109,4 +109,10 @@ button.btn:not(.alt){border:0}
 .track .has-statement .bullets{display:none}
 
 /* auto-scrolling pictures on a project page */
-.media-belt .track .shot{flex:0 0 22rem;margin-right:1.5rem}
+.media-belt{container-type:inline-size}
+.media-belt .track .shot{flex:0 0 28rem;margin-right:1.25rem}
+.media-belt .shot img{object-fit:cover}
+@supports (width:1cqw){
+  .media-belt .track .shot{flex-basis:calc((100cqw - 1.25rem) / 2)}
+  @media (max-width:48rem){.media-belt .track .shot{flex-basis:100cqw}}
+}
