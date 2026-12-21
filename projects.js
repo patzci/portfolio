@@ -204,7 +204,7 @@ function setupBelt(belt, track, prev, next, seconds, reduce) {
     track.style.animationDuration = seconds + "s";
     track.style.animationDelay = (-progress * seconds) + "s";
   }
-}
+
    function step(dir) {
     stopBelt();
     const item = track.firstElementChild;
@@ -234,7 +234,6 @@ function setupBelt(belt, track, prev, next, seconds, reduce) {
       if (focused) clearTimeout(timer);
     });
     z.addEventListener("focusout", function () { focused = false; scheduleRestart(); });
-  });
 
   prev.addEventListener("click", function () { step(-1); });
   next.addEventListener("click", function () { step(1); });
