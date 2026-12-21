@@ -140,7 +140,7 @@ function buildCard(p, i, isClone) {
   card.appendChild(h);
 
   if (p.meta) card.appendChild(el("p", "meta", p.meta));
-     if (p.statement) {
+  if (p.statement) {
     card.classList.add("has-statement");
     card.appendChild(el("p", "statement", p.statement));
   }
@@ -155,6 +155,76 @@ function buildCard(p, i, isClone) {
   if (isClone) card.setAttribute("aria-hidden", "true");
   return card;
 }
+
+// Shared by EVERY auto-scrolling belt (home page and project pages).
+// - the arrows stop the automatic scrolling
+// - once the cursor has been away from the belt and its arrows for 5 seconds, it starts scrolling again
+function setupBelt(belt, track, prev, next, seconds, reduce) {
+  const RESTART_AFTER = 5000;                       // milliseconds
+  const zones = [belt, prev.parentElement];         // the belt and its arrow buttons count as one
+  let timer = null;
+  let hovering = false;
+  let focused = false;
+
+  function videoPlaying() {
+    return Array.prototype.some.call(belt.querySelectorAll("video"), function (v) { return !v.paused && !v.ended; });
+  }
+
+  function scheduleRestart() {
+    clearTimeout(timer);
+    if (hovering || focused || !belt.classList.contains("stopped")) return;
+    timer = setTimeout(function () {
+      if (hovering || focused) return;
+      if (videoPlaying()) { scheduleRestart(); return; }   // wait until the video stops
+      restartBelt();
+    }, RESTART_AFTER);
+  }
+
+  function stopBelt() {
+    if (belt.classList.contains("manual") || belt.classList.contains("stopped")) return;
+    const x = -new DOMMatrixReadOnly(getComputedStyle(track).transform).m41;
+    track.style.animation = "none";
+    track.style.transform = "none";
+    belt.classList.add("stopped");
+    belt.scrollLeft = x;
+    scheduleRestart();
+  }
+
+  function restartBelt() {
+    if (!belt.classList.contains("stopped")) return;
+    const half = track.scrollWidth / 2;
+    const progress = (belt.scrollLeft % half) / half;      // pick up from where the belt is now
+    belt.classList.remove("stopped");
+    belt.scrollLeft = 0;
+    track.style.transform = "";
+    track.style.animation = "";
+    track.style.animationDuration = seconds + "s";
+    track.style.animationDelay = (-progress * seconds) + "s";
+  }
+
+  function step(dir) {
+    stopBelt();
+    const item = track.firstElementChild;
+    const w = item.getBoundingClientRect().width + parseFloat(getComputedStyle(item).marginRight);
+    belt.scrollBy({ left: dir * w, behavior: reduce ? "auto" : "smooth" });
+    scheduleRestart();
+  }
+
+  zones.forEach(function (z) {
+    z.addEventListener("pointerenter", function () { hovering = true; clearTimeout(timer); });
+    z.addEventListener("pointerleave", function () { hovering = false; scheduleRestart(); });
+    z.addEventListener("focusin", function (e) {
+      focused = !!(e.target.matches && e.target.matches(":focus-visible"));   // keyboard focus only
+      if (focused) clearTimeout(timer);
+    });
+    z.addEventListener("focusout", function () { focused = false; scheduleRestart(); });
+  });
+
+  prev.addEventListener("click", function () { step(-1); });
+  next.addEventListener("click", function () { step(1); });
+  belt.addEventListener("play", stopBelt, true);       // pressing play on a video stops the scrolling
+}
+
 // One picture or video with its caption
 function buildShot(m, isClone, inGrid) {
   const fig = el("figure", "shot" + (inGrid && m.type === "video" ? " wide" : ""));
@@ -205,6 +275,7 @@ function mediaBelt(media) {
   wrap.appendChild(belt); wrap.appendChild(controls);
 
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let seconds = 0;
   if (reduce) {
     belt.classList.add("manual");
     media.forEach(function (m) { track.appendChild(buildShot(m, false, false)); });
@@ -213,28 +284,10 @@ function mediaBelt(media) {
     while (half.length < 6) half = half.concat(media);
     half.forEach(function (m) { track.appendChild(buildShot(m, false, false)); });
     half.forEach(function (m) { track.appendChild(buildShot(m, true, false)); });
-    track.style.animationDuration = (half.length * 6) + "s";
+    seconds = half.length * 6;
+    track.style.animationDuration = seconds + "s";
   }
-
-  function stopBelt() {
-    if (belt.classList.contains("manual") || belt.classList.contains("stopped")) return;
-    const x = -new DOMMatrixReadOnly(getComputedStyle(track).transform).m41;
-    track.style.animation = "none";
-    track.style.transform = "none";
-    belt.classList.add("stopped");
-    belt.scrollLeft = x;
-  }
-
-  function step(dir) {
-    stopBelt();
-    const item = track.firstElementChild;
-    const w = item.getBoundingClientRect().width + parseFloat(getComputedStyle(item).marginRight);
-    belt.scrollBy({ left: dir * w, behavior: reduce ? "auto" : "smooth" });
-  }
-
-  prev.addEventListener("click", function () { step(-1); });
-  next.addEventListener("click", function () { step(1); });
-  belt.addEventListener("play", stopBelt, true);
+  setupBelt(belt, track, prev, next, seconds, reduce);
   return wrap;
 }
 
@@ -260,10 +313,11 @@ function renderProject(id) {
   }
   const p = PROJECTS[i];
   const brand = document.querySelector(".brand");
-  document.title = p.title + " | " + (brand ? brand.textContent : "Portfolio");
+  document.title = p.title.replace(/<[^>]*>/g, "") + " | " + (brand ? brand.textContent : "Portfolio");
 
   head.appendChild(el("h1", "", p.title));
   if (p.meta) head.appendChild(el("p", "meta", p.meta));
+  if (p.statement) head.appendChild(el("p", "statement", p.statement));
   box.appendChild(head);
 
   const paras = [].concat(p.description || []);
@@ -301,6 +355,7 @@ function initProjects() {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const order = PROJECTS.map(function (p, i) { return i; });
+  let seconds = 0;
   if (reduce) {                       // no auto-motion: scroll by hand or with the arrows
     belt.classList.add("manual");
     order.forEach(function (i) { track.appendChild(buildCard(PROJECTS[i], i, false)); });
@@ -309,26 +364,8 @@ function initProjects() {
     while (half.length < 8) half = half.concat(order);      // make sure the belt is long enough
     half.forEach(function (i) { track.appendChild(buildCard(PROJECTS[i], i, false)); });
     half.forEach(function (i) { track.appendChild(buildCard(PROJECTS[i], i, true)); });   // second copy for a seamless loop
-    track.style.animationDuration = (half.length * 6) + "s";
+    seconds = half.length * 6;
+    track.style.animationDuration = seconds + "s";
   }
-
-  // The first arrow click stops the automatic scrolling and keeps the belt where it is
-  function stopBelt() {
-    if (belt.classList.contains("manual") || belt.classList.contains("stopped")) return;
-    const x = -new DOMMatrixReadOnly(getComputedStyle(track).transform).m41;
-    track.style.animation = "none";
-    track.style.transform = "none";
-    belt.classList.add("stopped");
-    belt.scrollLeft = x;
-  }
-
-  function step(dir) {
-    stopBelt();
-    const card = track.firstElementChild;
-    const w = card.getBoundingClientRect().width + parseFloat(getComputedStyle(card).marginRight);
-    belt.scrollBy({ left: dir * w, behavior: reduce ? "auto" : "smooth" });
-  }
-
-  if (prev) prev.addEventListener("click", function () { step(-1); });
-  if (next) next.addEventListener("click", function () { step(1); });
+  if (prev && next) setupBelt(belt, track, prev, next, seconds, reduce);
 }
