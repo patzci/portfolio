@@ -167,7 +167,6 @@ function setupBelt(belt, track, prev, next, seconds, reduce) {
   let timer = null;
   let hovering = false;
   let focused = false;
-}
 
   function videoPlaying() {
     return Array.prototype.some.call(belt.querySelectorAll("video"), function (v) { return !v.paused && !v.ended; });
@@ -234,6 +233,7 @@ function setupBelt(belt, track, prev, next, seconds, reduce) {
       if (focused) clearTimeout(timer);
     });
     z.addEventListener("focusout", function () { focused = false; scheduleRestart(); });
+  });
 
   prev.addEventListener("click", function () { step(-1); });
   next.addEventListener("click", function () { step(1); });
