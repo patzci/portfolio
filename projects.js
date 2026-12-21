@@ -86,7 +86,7 @@ const PROJECTS = [
     description: ["First paragraph: what the project is and why you did it.", "Second paragraph: how you approached it, what you found, and what you learned."],
     skills: ["CAD", "Data Analysis", "Experimental Design"],
     media: [
-      { type: "image", src: "assets/img/projects/project-5.jpg", alt: "Describe this picture", caption: "Caption for this picture" },
+      { type: "image", src: "assets/img/projects/reflectivity-setup.jpg", alt: "Data collection setup for reflectivity", caption: "Data collection setup for reflectivity" },
       { type: "image", src: "assets/img/projects/project-5-b.jpg", alt: "Describe this picture", caption: "Caption for this picture" }
     ],
     image: "assets/img/projects/reflectivity-setup.jpg",
@@ -101,8 +101,8 @@ const PROJECTS = [
     description: ["First paragraph: what the project is and why you did it.", "Second paragraph: how you approached it, what you found, and what you learned."],
     skills: ["Arduino IDE", "Soldering", "Design", "Teamwork"],
     media: [
-      { type: "image", src: "assets/img/projects/project-6.jpg", alt: "Describe this picture", caption: "Caption for this picture" },
-      { type: "image", src: "assets/img/projects/project-6-b.jpg", alt: "Describe this picture", caption: "Caption for this picture" }
+      { type: "image", src: "assets/img/projects/weather-station-top.jpg", alt: "Top view of weather station device", caption: "Top view of weather station device" },
+      { type: "image", src: "assets/img/projects/weather-station-side.jpg", alt: "Side view of weather station device", caption: "Side view of weather station device" }
     ],
     image: "assets/img/projects/weather-station-top.jpg",
     alt: "Describe the image for project 6"
