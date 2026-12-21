@@ -167,6 +167,7 @@ function setupBelt(belt, track, prev, next, seconds, reduce) {
   let timer = null;
   let hovering = false;
   let focused = false;
+}
 
   function videoPlaying() {
     return Array.prototype.some.call(belt.querySelectorAll("video"), function (v) { return !v.paused && !v.ended; });
@@ -191,7 +192,7 @@ function setupBelt(belt, track, prev, next, seconds, reduce) {
     belt.scrollLeft = x;
     scheduleRestart();
   }
-}
+
   function restartBelt() {
     if (!belt.classList.contains("stopped")) return;
     const half = track.scrollWidth / 2;
@@ -220,11 +221,10 @@ function setupBelt(belt, track, prev, next, seconds, reduce) {
       if (dir < 0 && x < w + 2) belt.scrollLeft = x + half;
       else if (dir > 0 && x >= half) belt.scrollLeft = x - half;
     }
-   }
     belt.scrollBy({ left: dir * w, behavior: behavior });
     scheduleRestart();
   }
-  }
+
 
   zones.forEach(function (z) {
     z.addEventListener("pointerenter", function () { hovering = true; clearTimeout(timer); });
