@@ -71,7 +71,7 @@ const PROJECTS = [
     description: ["First paragraph: what the project is and why you did it.", "Second paragraph: how you approached it, what you found, and what you learned."],
     skills: ["Electrochemical Testing", "Electrolyte Formulation", "Data Analysis"],
     media: [
-      { type: "image", src: "assets/img/projects/galvanic-cell-setup.jpg", alt: "Electrochemical testing setup, caption: "Electrochemical testing setup" },
+      { type: "image", src: "assets/img/projects/galvanic-cell-setup.jpg", alt: "Electrochemical testing setup", caption: "Electrochemical testing setup" },
       { type: "image", src: "assets/img/projects/galvanic-cells.jpg", alt: "All galvanic cells", caption: "All galvanic cells" },
       { type: "image", src: "assets/img/projects/zinc-anode.jpg", alt: "Oxidation of zinc anode", caption: "Oxidation zinc anode" },
       { type: "image", src: "assets/img/projects/current-isopropanol-graph.png", alt: "Current Output vs Isopropanol Concentration", caption: "Current Output vs Isopropanol Concentration" }
