@@ -107,3 +107,6 @@ button.btn:not(.alt){border:0}
 .statement{border-left:3px solid #7C78F5;padding-left:.75rem;margin:.6rem 0 1.2rem;font-weight:600;color:var(--ink)}
 .track .statement{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
 .track .has-statement .bullets{display:none}
+
+/* auto-scrolling pictures on a project page */
+.media-belt .track .shot{flex:0 0 22rem;margin-right:1.5rem}
