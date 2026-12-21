@@ -72,8 +72,9 @@ const PROJECTS = [
     skills: ["Electrochemical Testing", "Electrolyte Formulation", "Data Analysis"],
     media: [
       { type: "image", src: "assets/img/projects/galvanic-cell-setup.jpg", alt: "Electrochemical testing setup, caption: "Electrochemical testing setup" },
-      { type: "image", src: "assets/img/projects/galvanic-cells.jpg", alt: "All galvanic cells", caption: "All galvanic cells" }
-      { type: "image", src: "assets/img/projects/zinc-anode.jpg", alt: "Oxidation of zinc anode", caption: "Oxidation zinc anode" }
+      { type: "image", src: "assets/img/projects/galvanic-cells.jpg", alt: "All galvanic cells", caption: "All galvanic cells" },
+      { type: "image", src: "assets/img/projects/zinc-anode.jpg", alt: "Oxidation of zinc anode", caption: "Oxidation zinc anode" },
+      { type: "image", src: "assets/img/projects/current-isopropanol-graph.png", alt: "Current Output vs Isopropanol Concentration", caption: "Current Output vs Isopropanol Concentration" }
     ],
     image: "assets/img/projects/galvanic-cell-setup.jpg",
     alt: "Describe the image for project 4"
@@ -88,7 +89,7 @@ const PROJECTS = [
     skills: ["CAD", "Data Analysis", "Experimental Design"],
     media: [
       { type: "image", src: "assets/img/projects/reflectivity-setup.jpg", alt: "Data collection setup for reflectivity", caption: "Data collection setup for reflectivity" },
-      { type: "image", src: "assets/img/projects/project-5-b.jpg", alt: "Describe this picture", caption: "Caption for this picture" }
+      { type: "image", src: "assets/img/projects/reflectivity-conductivity-graph", alt: "Reflectivity vs Conductivity", caption: "Reflectivity vs Conductivity" }
     ],
     image: "assets/img/projects/reflectivity-setup.jpg",
     alt: "Describe the image for project 5"
