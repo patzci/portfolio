@@ -71,7 +71,7 @@ const PROJECTS = [
      statement: "Tested varying isopropanol concentrations in the electrolyte of a copper-zinc galvanic cell and their effects on the cell's current output.",
     bullets: ["Assembled 18 copper-zinc galvanic cells to test their current output with 0.1 M copper sulfate electrolytes across various isopropanol concentrations (0-25%).", "Determined an exponential relationship between the two variables, signalling lower current outputs for higher isopropanol concentrations.", "Validated experimental findings and curve fits with published literature."],
     description: ["First paragraph: what the project is and why you did it.", "Second paragraph: how you approached it, what you found, and what you learned."],
-    skills: ["Electrochemical Testing", "Electrolyte Formulation", "Data Analysis"],
+    skills: ["Electrochemical Testing", "Electrolyte Formulation", "Data Analysis", "Design of Experiments"],
     media: [
       { type: "image", src: "assets/img/projects/galvanic-cell-setup.jpg", alt: "Electrochemical testing setup", caption: "Electrochemical testing setup" },
       { type: "image", src: "assets/img/projects/galvanic-cells.jpg", alt: "All galvanic cells", caption: "All galvanic cells" },
@@ -88,7 +88,7 @@ const PROJECTS = [
      statement: "Determined a logarithmic relationship between the reflectivity and electrical conductivity of metals using data collected on multiple metal alloys",
     bullets: ["Utilized dremel, lapping films, and polishing compounds to eliminate confounding variables affecting reflectivity measurements (surface roughness, surface debris, etc.)", "Validated curve fits and linear regression models against the established Hagen-Rubens relation", "Utilized CAD to create a mounting structure for the laser diode and light sensor to minimize variance in measurements."],
     description: ["First paragraph: what the project is and why you did it.", "Second paragraph: how you approached it, what you found, and what you learned."],
-    skills: ["CAD", "Data Analysis", "Experimental Design"],
+    skills: ["CAD", "Data Analysis", "Design of Experiments"],
     media: [
       { type: "image", src: "assets/img/projects/reflectivity-setup.jpg", alt: "Data collection setup for reflectivity", caption: "Data collection setup for reflectivity" },
       { type: "image", src: "assets/img/projects/reflectivity-conductivity-graph.png", alt: "Reflectivity vs Conductivity", caption: "Reflectivity vs Conductivity" }
